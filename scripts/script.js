@@ -1,10 +1,18 @@
 'use strict';
 
 const areas = ['Coding', 'Art', 'Reading'];
-const savedActivities = localStorage.getItem('activities');
-const parsedActivities = JSON.parse(savedActivities);
+let activities = [];
+try {
+    const savedActivities = localStorage.getItem('activities');
+    const parsedActivities = JSON.parse(savedActivities);
+    if (Array.isArray(parsedActivities)) {
+        activities = parsedActivities;
+    }
+} catch (error) {
+    console.error('Could not load activities:', error);
+    alert('Could not load saved activities');
+};
 
-let activities = parsedActivities ?? [];
 const dropdownElement = document.getElementById('area');
 const formTitle = document.getElementById('form-title');
 const submitButton = document.getElementById('submit-button');
@@ -20,25 +28,28 @@ areas.forEach((area) => {
 const addForm = document.getElementById('add-activity');
 
 function saveActivitiesToLocalStorage() {
-    let activitiesString = JSON.stringify(activities);
-    localStorage.setItem('activities', activitiesString);
+    localStorage.setItem('activities', JSON.stringify(activities));
 }
 
 function addActivity(activity) {
     activities.push({ ...activity, id: crypto.randomUUID() });
 };
 
+function syncActivities() {
+    renderActivities();
+    calculateAreaTotals();
+    saveActivitiesToLocalStorage();
+}
+
 function deleteActivity(event) {
     const idToDelete = event.target.dataset.id;
 
     activities = activities.filter((activity) => activity.id !== idToDelete);
-    renderActivities();
-    calculateAreaTotals();
     if (isEditingFlag && idToEdit === idToDelete) {
         exitEditingMode();
         addForm.reset();
     }
-    saveActivitiesToLocalStorage();
+    syncActivities();
 };
 
 let isEditingFlag = false;
@@ -153,9 +164,7 @@ addForm.addEventListener('submit', (event) => {
         exitEditingMode();
     }
     else addActivity(activity);
-    saveActivitiesToLocalStorage();
-    renderActivities();
-    calculateAreaTotals();
+    syncActivities();
     addForm.reset();
 });
 
