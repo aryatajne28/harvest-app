@@ -3,6 +3,8 @@
 const areas = ['Coding', 'Art', 'Reading'];
 let activities = [];
 const dropdownElement = document.getElementById('area');
+const formTitle = document.getElementById('form-title');
+const submitButton = document.getElementById('submit-button');
 
 areas.forEach((area) => {
     const optionElement = document.createElement('option');
@@ -26,6 +28,7 @@ function deleteActivity(event) {
     calculateAreaTotals();
     if (isEditingFlag && idToEdit === idToDelete) {
         exitEditingMode();
+        addForm.reset();
     }
 };
 
@@ -36,8 +39,9 @@ let cancelButton = null;
 function exitEditingMode() {
     isEditingFlag = false;
     idToEdit = null;
-    addForm.reset();
     removeCancelButton();
+    formTitle.textContent = 'Add activity';
+    submitButton.textContent = 'Log activity';
 }
 
 function addCancelButton() {
@@ -45,9 +49,12 @@ function addCancelButton() {
     cancelButton = document.createElement('button');
     cancelButton.type = 'button';
     cancelButton.textContent = 'Cancel';
-    cancelButton.addEventListener('click', exitEditingMode);
+    cancelButton.addEventListener('click', () => {
+        exitEditingMode();
+        addForm.reset()
+    });
 
-    addForm.appendChild(cancelButton);
+    submitButton.after(cancelButton);
 
 }
 
@@ -62,6 +69,8 @@ function editActivity(event) {
     idToEdit = event.target.dataset.id;
     isEditingFlag = true;
     addCancelButton();
+    formTitle.textContent = 'Edit activity';
+    submitButton.textContent = 'Update activity';
 
     const activityToEdit = activities.find((activity => activity.id === idToEdit));
 
@@ -119,7 +128,7 @@ addForm.addEventListener('submit', (event) => {
     const activity = Object.fromEntries(formData);
     activity.time = Number(activity.time);
     activity.activity_name = activity.activity_name.trim();
-    
+
     if (activity.activity_name === "") {
         alert('Please enter name');
         return;
@@ -132,9 +141,7 @@ addForm.addEventListener('submit', (event) => {
         activityToEdit.time = activity.time;
         activityToEdit.notes = activity.notes;
 
-        isEditingFlag = false;
-        idToEdit = null;
-        removeCancelButton();
+        exitEditingMode();
     }
     else addActivity(activity);
 

@@ -10,23 +10,26 @@
 
 <body style="background-color: black; color: aliceblue;">
     <form id="add-activity">
-        <label for="activity_name">Activity name: </label>
-        <input id="activity_name" name="activity_name" type="text" required/>
+        <fieldset>
+            <legend id="form-title">Add activity</legend>
+            <label for="activity_name">Activity name: </label>
+            <input id="activity_name" name="activity_name" type="text" required />
 
-        <br>
-        <label for="area">Choose area: </label>
-        <select name="area" id="area">
-        </select>
-        <br>
-        <label for="time">Time(in minutes): </label>
-        <input id="time" name="time" type="number" required min="1" step="1"/>
-        <br> 
-        <label for="notes">Notes: </label>
-        <textarea id="notes" name="notes"> </textarea>
-        <br>
-        <button type="submit" id="submit-button">Log activity</button>
+            <br>
+            <label for="area">Choose area: </label>
+            <select name="area" id="area">
+            </select>
+            <br>
+            <label for="time">Time(in minutes): </label>
+            <input id="time" name="time" type="number" required min="1" step="1" />
+            <br>
+            <label for="notes">Notes: </label>
+            <textarea id="notes" name="notes"></textarea>
+            <br>
+            <button type="submit" id="submit-button">Log activity</button>
+        </fieldset>
     </form>
-    
+
     <h2>Activity Totals: </h2>
     <ul id="activity-totals">
     </ul>
