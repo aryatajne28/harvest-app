@@ -24,23 +24,28 @@ function deleteActivity(event) {
     activities = activities.filter((activity) => activity.id !== idToDelete);
     renderActivities();
     calculateAreaTotals();
+    if (isEditingFlag && idToEdit === idToDelete) {
+        exitEditingMode();
+    }
 };
 
 let isEditingFlag = false;
 let idToEdit = null;
 let cancelButton = null;
 
+function exitEditingMode() {
+    isEditingFlag = false;
+    idToEdit = null;
+    addForm.reset();
+    removeCancelButton();
+}
+
 function addCancelButton() {
     if (cancelButton) return;
     cancelButton = document.createElement('button');
     cancelButton.type = 'button';
     cancelButton.textContent = 'Cancel';
-    cancelButton.addEventListener('click', () => {
-        isEditingFlag = false;
-        idToEdit = null;
-        addForm.reset();
-        removeCancelButton();
-    })
+    cancelButton.addEventListener('click', exitEditingMode);
 
     addForm.appendChild(cancelButton);
 
@@ -132,8 +137,6 @@ addForm.addEventListener('submit', (event) => {
         removeCancelButton();
     }
     else addActivity(activity);
-
-    console.log(activity);
 
     renderActivities();
     calculateAreaTotals();
