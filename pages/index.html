@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harvest App Home</title>
+    <link rel="stylesheet" href="/styles/styles.css">
 </head>
 
 <body style="background-color: black; color: aliceblue;">
     <form id="add-activity">
         <label for="activity_name">Activity name: </label>
-        <input id="activity_name" name="activity_name" type="text" />
+        <input id="activity_name" name="activity_name" type="text" required/>
 
         <br>
         <label for="area">Choose area: </label>
@@ -18,21 +19,24 @@
         </select>
         <br>
         <label for="time">Time(in minutes): </label>
-        <input id="time" name="time" type="number" />
-        <br> <label for="notes">Notes: </label>
+        <input id="time" name="time" type="number" required min="1" step="1"/>
+        <br> 
+        <label for="notes">Notes: </label>
         <textarea id="notes" name="notes"> </textarea>
         <br>
         <button type="submit" id="submit-button">Log activity</button>
     </form>
-
+    
+    <h2>Activity Totals: </h2>
     <ul id="activity-totals">
     </ul>
 
     <h2>Activities: </h2>
     <ol id="activity-list">
-
     </ol>
-    <script src="../scripts/script.js"></script>
+
+
+    <script src="/scripts/script.js"></script>
 </body>
 
 </html>

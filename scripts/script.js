@@ -40,7 +40,7 @@ function addCancelButton() {
         idToEdit = null;
         addForm.reset();
         removeCancelButton();
-    });
+    })
 
     addForm.appendChild(cancelButton);
 
@@ -98,7 +98,7 @@ function calculateAreaTotals() {
         let total = 0;
         activities.forEach((activity) => {
             if (area === activity.area) {
-                total += Number(activity.time);
+                total += activity.time;
             }
         })
 
@@ -111,8 +111,14 @@ function calculateAreaTotals() {
 addForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const formData = new FormData(addForm);
-
     const activity = Object.fromEntries(formData);
+    activity.time = Number(activity.time);
+    activity.activity_name = activity.activity_name.trim();
+    
+    if (activity.activity_name === "") {
+        alert('Please enter name');
+        return;
+    }
 
     if (isEditingFlag) {
         const activityToEdit = activities.find((activity) => activity.id === idToEdit);
@@ -126,6 +132,8 @@ addForm.addEventListener('submit', (event) => {
         removeCancelButton();
     }
     else addActivity(activity);
+
+    console.log(activity);
 
     renderActivities();
     calculateAreaTotals();
