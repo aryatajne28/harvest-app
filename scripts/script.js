@@ -1,7 +1,10 @@
 'use strict';
 
 const areas = ['Coding', 'Art', 'Reading'];
-let activities = [];
+const savedActivities = localStorage.getItem('activities');
+const parsedActivities = JSON.parse(savedActivities);
+
+let activities = parsedActivities ?? [];
 const dropdownElement = document.getElementById('area');
 const formTitle = document.getElementById('form-title');
 const submitButton = document.getElementById('submit-button');
@@ -15,6 +18,11 @@ areas.forEach((area) => {
 
 
 const addForm = document.getElementById('add-activity');
+
+function saveActivitiesToLocalStorage() {
+    let activitiesString = JSON.stringify(activities);
+    localStorage.setItem('activities', activitiesString);
+}
 
 function addActivity(activity) {
     activities.push({ ...activity, id: crypto.randomUUID() });
@@ -30,6 +38,7 @@ function deleteActivity(event) {
         exitEditingMode();
         addForm.reset();
     }
+    saveActivitiesToLocalStorage();
 };
 
 let isEditingFlag = false;
@@ -144,11 +153,11 @@ addForm.addEventListener('submit', (event) => {
         exitEditingMode();
     }
     else addActivity(activity);
-
+    saveActivitiesToLocalStorage();
     renderActivities();
     calculateAreaTotals();
     addForm.reset();
 });
 
-
+renderActivities();
 calculateAreaTotals();
