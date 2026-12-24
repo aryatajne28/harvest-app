@@ -1,5 +1,7 @@
 import { loadActivities, saveActivitiesToLocalStorage } from "./storage.js";
-
+import { getTodayDate } from "./utils.js";
+import { addActivity } from "./activities.js";
+import { renderActivities } from "./ui.js";
 
 const areas = ['Coding', 'Art', 'Reading'];
 
@@ -16,17 +18,16 @@ areas.forEach((area) => {
     dropdownElement.appendChild(optionElement);
 })
 
+const dateInput = document.getElementById('date');
+const today = getTodayDate();
+
+dateInput.defaultValue = today;
+dateInput.max = today;
 
 const addForm = document.getElementById('add-activity');
 
-
-
-function addActivity(activity) {
-    activities.push({ ...activity, id: crypto.randomUUID() });
-};
-
 function syncActivities() {
-    renderActivities();
+    renderActivities(activities, editActivity, deleteActivity);
     calculateAreaTotals();
     saveActivitiesToLocalStorage(activities);
 }
@@ -85,35 +86,14 @@ function editActivity(event) {
     const activityToEdit = activities.find((activity => activity.id === idToEdit));
 
     document.getElementById('activity_name').value = activityToEdit.activity_name;
-    document.getElementById('area').value = activityToEdit.area;
+    dropdownElement.value = activityToEdit.area;
     document.getElementById('time').value = activityToEdit.time;
+    dateInput.value = activityToEdit.date;
     document.getElementById('notes').value = activityToEdit.notes;
 };
 
 
-function renderActivities() {
-    const activityListElement = document.getElementById('activity-list');
-    activityListElement.innerHTML = '';
 
-    activities.forEach((activity) => {
-        const listElement = document.createElement('li');
-        listElement.textContent = `${activity.activity_name} - ${activity.area} - ${activity.time}`;
-
-        const deleteButton = document.createElement('button');
-        deleteButton.dataset.id = activity.id;
-        deleteButton.textContent = 'Delete';
-        deleteButton.addEventListener('click', deleteActivity);
-
-        const editButton = document.createElement('button');
-        editButton.dataset.id = activity.id;
-        editButton.textContent = 'Edit';
-        editButton.addEventListener('click', editActivity);
-
-        listElement.appendChild(editButton);
-        listElement.appendChild(deleteButton);
-        activityListElement.appendChild(listElement);
-    })
-}
 
 function calculateAreaTotals() {
     const activityTotalElement = document.getElementById('activity-totals')
@@ -150,13 +130,14 @@ addForm.addEventListener('submit', (event) => {
         activityToEdit.area = activity.area;
         activityToEdit.time = activity.time;
         activityToEdit.notes = activity.notes;
+        activityToEdit.date = activity.date;
 
         exitEditingMode();
     }
-    else addActivity(activity);
+    else addActivity(activity, activities);
     syncActivities();
     addForm.reset();
 });
 
-renderActivities();
+renderActivities(activities, editActivity, deleteActivity);
 calculateAreaTotals();
