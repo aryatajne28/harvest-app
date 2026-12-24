@@ -1,12 +1,11 @@
 import { loadActivities, saveActivitiesToLocalStorage } from "./storage.js";
 import { getTodayDate } from "./utils.js";
-import { addActivity } from "./activities.js";
 import { renderActivities } from "./ui.js";
 import { calculateAreaTotals, renderAreaDropdown } from "./statistics.js";
-const areas = ['Coding', 'Art', 'Reading'];
 
+const areas = ['Coding', 'Art', 'Reading'];
 let activities = loadActivities();
-renderAreaDropdown();
+renderAreaDropdown(areas);
 
 const formTitle = document.getElementById('form-title');
 const submitButton = document.getElementById('submit-button');
@@ -23,6 +22,10 @@ function syncActivities() {
     calculateAreaTotals();
     saveActivitiesToLocalStorage(activities);
 }
+
+function addActivity(activity) {
+    activities.push({ ...activity, id: crypto.randomUUID() });
+};
 
 function deleteActivity(event) {
     const idToDelete = event.target.dataset.id;
@@ -106,7 +109,7 @@ addForm.addEventListener('submit', (event) => {
 
         exitEditingMode();
     }
-    else addActivity(activity, activities);
+    else addActivity(activity);
     syncActivities();
     addForm.reset();
 });
