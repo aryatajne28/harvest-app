@@ -2,29 +2,21 @@ import { loadActivities, saveActivitiesToLocalStorage } from "./storage.js";
 import { getTodayDate } from "./utils.js";
 import { addActivity } from "./activities.js";
 import { renderActivities } from "./ui.js";
-
+import { calculateAreaTotals, renderAreaDropdown } from "./statistics.js";
 const areas = ['Coding', 'Art', 'Reading'];
 
 let activities = loadActivities();
+renderAreaDropdown();
 
-const dropdownElement = document.getElementById('area');
 const formTitle = document.getElementById('form-title');
 const submitButton = document.getElementById('submit-button');
-
-areas.forEach((area) => {
-    const optionElement = document.createElement('option');
-    optionElement.value = area;
-    optionElement.textContent = area;
-    dropdownElement.appendChild(optionElement);
-})
-
+const addForm = document.getElementById('add-activity');
 const dateInput = document.getElementById('date');
 const today = getTodayDate();
 
 dateInput.defaultValue = today;
 dateInput.max = today;
 
-const addForm = document.getElementById('add-activity');
 
 function syncActivities() {
     renderActivities(activities, editActivity, deleteActivity);
@@ -92,26 +84,6 @@ function editActivity(event) {
     document.getElementById('notes').value = activityToEdit.notes;
 };
 
-
-
-
-function calculateAreaTotals() {
-    const activityTotalElement = document.getElementById('activity-totals')
-    activityTotalElement.innerHTML = '';
-    areas.forEach((area) => {
-        let total = 0;
-        activities.forEach((activity) => {
-            if (area === activity.area) {
-                total += activity.time;
-            }
-        })
-
-        const li = document.createElement('li');
-        li.textContent = `${area} - ${total} minutes`;
-        activityTotalElement.appendChild(li);
-    });
-}
-
 addForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const formData = new FormData(addForm);
@@ -140,4 +112,4 @@ addForm.addEventListener('submit', (event) => {
 });
 
 renderActivities(activities, editActivity, deleteActivity);
-calculateAreaTotals();
+calculateAreaTotals(activities, areas);

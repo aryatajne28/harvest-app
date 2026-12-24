@@ -10,16 +10,27 @@ function renderActivities(activities, onEdit, onDelete) {
         editButton.dataset.id = activity.id;
         editButton.textContent = 'Edit';
         editButton.addEventListener('click', onEdit);
-        
+
         const deleteButton = document.createElement('button');
         deleteButton.dataset.id = activity.id;
         deleteButton.textContent = 'Delete';
         deleteButton.addEventListener('click', onDelete);
-        
+
         listElement.appendChild(editButton);
         listElement.appendChild(deleteButton);
         activityListElement.appendChild(listElement);
     })
 }
 
-export {renderActivities};
+function renderAreaDropdown(areas) {
+    const dropdownElement = document.getElementById('area');
+    dropdownElement.innerHTML = '';
+
+    areas.forEach((area) => {
+        const optionElement = document.createElement('option');
+        optionElement.value = area;
+        optionElement.textContent = area;
+        dropdownElement.appendChild(optionElement);
+    });
+}
+export { renderActivities, renderAreaDropdown };
