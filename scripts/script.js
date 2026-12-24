@@ -1,17 +1,9 @@
-'use strict';
+import { loadActivities, saveActivitiesToLocalStorage } from "./storage.js";
+
 
 const areas = ['Coding', 'Art', 'Reading'];
-let activities = [];
-try {
-    const savedActivities = localStorage.getItem('activities');
-    const parsedActivities = JSON.parse(savedActivities);
-    if (Array.isArray(parsedActivities)) {
-        activities = parsedActivities;
-    }
-} catch (error) {
-    console.error('Could not load activities:', error);
-    alert('Could not load saved activities');
-};
+
+let activities = loadActivities();
 
 const dropdownElement = document.getElementById('area');
 const formTitle = document.getElementById('form-title');
@@ -27,9 +19,7 @@ areas.forEach((area) => {
 
 const addForm = document.getElementById('add-activity');
 
-function saveActivitiesToLocalStorage() {
-    localStorage.setItem('activities', JSON.stringify(activities));
-}
+
 
 function addActivity(activity) {
     activities.push({ ...activity, id: crypto.randomUUID() });
@@ -38,7 +28,7 @@ function addActivity(activity) {
 function syncActivities() {
     renderActivities();
     calculateAreaTotals();
-    saveActivitiesToLocalStorage();
+    saveActivitiesToLocalStorage(activities);
 }
 
 function deleteActivity(event) {
