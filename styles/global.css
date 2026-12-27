@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Neuton:ital,wght@0,200;0,300;0,400;0,700;0,800;1,400&display=swap');
+
+:root {
+    --font-heading: 'Neuton', Georgia, serif;
+    --font-body: 'DM Sans', Arial, sans-serif;
+
+    --color-primary: #2E6F40;
+    --color-primary-light: #68BA7F;
+    --color-primary-dark: #253D2C;
+    --color-accent: #CFFFDC;
+
+    --color-background: #F9FAF6;
+    --color-surface: #FFFFFF;
+
+    --color-text-primary: var(--color-primary-dark);
+    --color-text-secondary: #58665C;
+
+    --color-border: #DDE5DC;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
