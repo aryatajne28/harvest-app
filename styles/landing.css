@@ -1,0 +1,8 @@
+main {
+    text-align: center;
+}
+
+.hero-title-span {
+    color: var(--color-primary);
+    font-style: italic;
+}
